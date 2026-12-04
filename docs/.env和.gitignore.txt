@@ -1,0 +1,9 @@
+Git 只读 .gitignore，从来不读 .env里面的内容
+.gitignore里面写 .env的意思是 “把.env这个文件本身忽略点”，不是读取".env"里面的规则
+它们两者的分工不同
+
+文件	谁读它	    用途
+.gitignore	    Git	告诉 Git 忽略哪些文件
+.env	        你的程序（或 dotenv 库）	存运行时环境变量
+
+总结：.env 是给程序运行用的，不是给 Git 用的。Git 不会解析它的内容，更不会把里面的 *.exe 当成忽略规则。
