@@ -27,7 +27,7 @@ void swap(int *a, int *b)
 void push(int idx)
 {
     heap[++heap_size] = idx;
-    for (int i = heap_size; i > 1 && tree[heap[i].weight] < tree[heap[i / 2]].weight; i /= 2)
+    for (int i = heap_size; i > 1 && tree[heap[i]].weight < tree[heap[i / 2]].weight; i /= 2)
     {
         swap(&heap[i], &heap[i / 2]);
     }
