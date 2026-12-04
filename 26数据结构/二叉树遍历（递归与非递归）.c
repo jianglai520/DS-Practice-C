@@ -21,7 +21,7 @@ typedef struct
 } Stack;  // 起别名为 Stack
 
 void InitStack(Stack *s) {s -> top = -1;}  // 初始化栈
-int IsStackEmpty(Stack *s) { return s -> top = -1;}  // 判断栈是否为空
+int IsStackEmpty(Stack *s) { return s -> top == -1;}  // 判断栈是否为空
 void Push(Stack *s, BTN* node) { s -> data[++(s -> top)] = node;}  // 元素入栈
 BTN* Pop(Stack *s) { return s -> data[(s -> top)--];}  // 元素出栈
 BTN* GetTop(Stack *s) {return s -> data[(s -> top)];}   // 得到栈顶指针
