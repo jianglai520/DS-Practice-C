@@ -26,8 +26,7 @@ int main()
 
     // 读n个顶点标签，存入 label[] 数组
     char label[16];
-    int i;
-    for (i = 0; i < n; i++) if (scanf(" %c", &label[i]) != 1) return 0;
+    for (int i = 0; i < n; i++) if (scanf(" %c", &label[i]) != 1) return 0;
 
     static int has[16][16];  // 局部变量加 static 会自动初始化为0，初始时候所有 has[u][v] = 0,表示还没有任何边
     Edge *adj[16] = {0};  // 邻接表头指针数组
@@ -78,6 +77,18 @@ int main()
                 if (!visited[p->v]) {visited[p->v] = 1; queue[tail++] = p->v;}
         }
         putchar('\n');
+    }
+
+    // 释放内存
+    for (int i = 0; i < n; i++)
+    {
+        Edge *p = adj[i];
+        while (p)
+        {
+            Edge *temp = p;
+            p = p->next;
+            free(temp);
+        }
     }
 
     return 0;
